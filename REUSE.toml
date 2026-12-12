@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = [".github/CODEOWNERS", "NOTICE"]
+SPDX-FileCopyrightText = "2026 Sherif Mohamed"
+SPDX-License-Identifier = "Apache-2.0"
