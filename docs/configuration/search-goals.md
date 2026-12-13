@@ -7,8 +7,11 @@ SPDX-License-Identifier: Apache-2.0
 
 **Category 01** · Template `search-goals` · Version `1` · One per campaign
 
-> Keep this template blank. Save your answers in your private workspace outside the repository.
-> Record the template name, version and question ID with each answer.
+**Answers** · `config/search-goals.yaml` relative to the repository root
+
+Use each question ID as a YAML key. For example, `I01.target_roles` lists job titles
+and `I01.search_areas` describes the work. Keep your answers in the local file.
+Git ignores this path. Leave unknown values unset and keep credentials out of it.
 
 ## Start with two questions
 
