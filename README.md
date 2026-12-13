@@ -9,12 +9,12 @@ SPDX-License-Identifier: Apache-2.0
 
 This project explores an open-source platform for managing a job search with AI agents. You choose which tasks to delegate, what gets sent, who receives it, and when an agent must stop. You should be able to pause a search, switch providers, and pick up where you left off without repeating an application.
 
-[![SPDX compliance on the latest main push](https://github.com/Sherif-MoOo/replace-my-job-on-autopilot/actions/workflows/spdx.yml/badge.svg?branch=main&event=push)](https://github.com/Sherif-MoOo/replace-my-job-on-autopilot/actions/workflows/spdx.yml) · [Apache License 2.0](LICENSE) · [Project scope](#project-scope) · [Contributing](#contributing) · [Repository configuration](#repository-configuration)
+[![SPDX compliance on the latest main push](https://github.com/Sherif-MoOo/replace-my-job-on-autopilot/actions/workflows/spdx.yml/badge.svg?branch=main&event=push)](https://github.com/Sherif-MoOo/replace-my-job-on-autopilot/actions/workflows/spdx.yml) · [Apache License 2.0](LICENSE) · [Project scope](#project-scope) · [Search goals](#search-goals) · [Contributing](#contributing) · [Repository configuration](#repository-configuration)
 
 > [!NOTE]
 > **Current phase — Vision definition**
 >
-> There is no application to install or run yet. The repository contains project documentation, licensing, and automated compliance checks. The capabilities below describe the proposed direction. Requirements, architecture, technologies, and supported integrations are still open for discussion.
+> There is no application to install or run yet. The repository contains project documentation, editable search goals, licensing, and automated compliance checks. The capabilities below describe the proposed direction. Requirements, architecture, technologies, and supported integrations are still open for discussion.
 
 ## What should happen when a submission times out?
 
@@ -55,6 +55,23 @@ The goal is to keep the applicant's profile, preferences, and campaign history u
 
 A useful extension could support a new recruitment portal, a local résumé convention, or a profession with specific credential requirements. We want developers to be able to test such changes with fictional applications and simulated failures. How extensions will work and which platforms to support first are open questions.
 
+## Search goals
+
+What work would you consider, where could you do it, and which conditions
+would rule it out? Start with those questions before ranking employers.
+
+| File | What to do |
+|---|---|
+| [Search goals guide](docs/configuration/search-goals.md) | Read the questions and see how to distinguish hard limits, preferences and facts that still need verification. |
+| [Search goals YAML](config/search-goals.yaml) | Edit this file directly in your checkout. Start with roles in `I01` and locations in `I02`, then review the other settings. |
+
+The published values describe one campaign. Replace the résumé details, eligibility
+assumptions and personal choices with your own before using them. Editing this
+file does not run a search or authorize applications.
+
+**Git tracks this file.** Keep personal changes unstaged. Before contributing,
+[check what will be committed](docs/configuration/search-goals.md#keep-local-edits-out-of-a-pull-request).
+
 ## How we would measure success
 
 These are candidate measures for evaluating the idea. No performance claims or release targets have been set.
@@ -72,7 +89,7 @@ These are candidate measures for evaluating the idea. No performance claims or r
 
 At this stage, the most useful contribution is a concrete job-search scenario. [Open an issue](https://github.com/Sherif-MoOo/replace-my-job-on-autopilot/issues/new) describing what you wanted to accomplish, what went wrong, and where you would want an agent to ask for help.
 
-Use fictional examples. Keep real résumés, contact details, application histories, credentials, and session data out of public issues, pull requests, and logs. [Report a security vulnerability privately](https://github.com/Sherif-MoOo/replace-my-job-on-autopilot/security/advisories/new).
+Use fictional scenarios when reporting issues. Keep private résumé details, contact information, application histories, credentials, and session data out of public issues, pull requests, and logs. [Report a security vulnerability privately](https://github.com/Sherif-MoOo/replace-my-job-on-autopilot/security/advisories/new).
 
 For repository changes, start a focused branch from `main`, sign your commits, and open a pull request. Include the reason for the change and how you checked it. The licensing workflow runs on GitHub, so contributors can see its results without installing tools locally.
 

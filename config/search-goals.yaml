@@ -1,0 +1,429 @@
+# SPDX-FileCopyrightText: 2026 Sherif Mohamed
+# SPDX-License-Identifier: Apache-2.0
+
+# This file is tracked. Keep personal edits unstaged unless you intend to publish them.
+# null means unknown. It never grants permission or removes a restriction.
+template: search-goals
+version: 1
+
+I01:
+  # Each search area can qualify independently. Titles are examples.
+  target_roles:
+    - Software engineer
+    - C++ developer
+    - Embedded systems engineer
+    - Firmware engineer
+    - Systems software engineer
+    # Additional search titles inferred from the résumé. Titles need not match exactly.
+    - Embedded Linux engineer
+    - QNX software engineer
+    - RTOS engineer
+    - BSP engineer
+    - Device driver engineer
+    - Board bring-up engineer
+    - Hypervisor engineer
+    - Virtualization software engineer
+    - Embedded middleware engineer
+    - Platform integration engineer
+    - Power management software engineer
+    - Adaptive AUTOSAR engineer
+    - Android Automotive platform engineer
+    - Infotainment software engineer
+    - ADAS platform engineer
+    - Camera integration engineer
+    - SoC validation engineer
+    - Systems performance engineer
+    - Systems integration and validation engineer
+    - Vehicle networking software engineer
+    - Embedded platform security engineer
+    - Functional safety software engineer
+    - Embedded build and release engineer
+    - Microcontroller firmware engineer
+    - Hardware and software integration engineer
+    - Post-silicon validation engineer
+    - Embedded video software engineer
+    - Automotive diagnostics and update engineer
+    - C++ platform libraries engineer
+  search_areas:
+    - Modern C and C++ software across industries
+    - Hypervisors, virtualization and VirtIO
+    - Kernels, QNX, RTOS, board support packages and bare-metal drivers
+    - Firmware, boot software and power management
+    - Automotive IVI, AAOS, ADAS and AUTOSAR
+    - Systems validation, debugging and performance
+    - Build systems, releases, packaging and toolchains
+    - Systems work using Rust, Python or other languages
+
+  # Use one relevant group at a time. A vacancy can match through its duties alone.
+  # These are discovery terms. A term alone is never proof of experience.
+  search_terms_by_focus:
+    modern_cpp: [C++, C++14, C++17, modern C++, generic programming, template metaprogramming, portable C++ libraries, cross-platform SDK]
+    operating_systems: [QNX Neutrino, QNX 7.1, QNX 8.0, embedded Linux, real-time Linux, RTOS, POSIX, resource managers]
+    virtualization: [Type 1 hypervisor, QNX Hypervisor, VirtIO, guest isolation, QEMU, Arm64, RHIVOS, paravirtualized devices, host-managed I/O]
+    drivers_and_bsp: [embedded C, bare metal, board support package, device tree, Cortex-M, UART, SPI, I2C, MCU firmware, microcontroller drivers]
+    boot_and_power: [boot optimization, suspend-to-RAM, resume, deep sleep, power management, Android Automotive power service]
+    middleware: [OS abstraction, QNX IPC, POSIX IPC, plugins, event-driven systems, cross-platform APIs]
+    automotive: [software-defined vehicle, SDV, domain controller, IVI, AAOS, Android Automotive, infotainment, ECU integration]
+    adaptive_autosar: [Adaptive AUTOSAR, State Management, mode arbitration, PHM, diagnostics, UCM, DLT, SOME/IP, vsomeip]
+    vehicle_networking: [automotive Ethernet, PTP, clock synchronization, CAN, LIN, TCP, UDP]
+    camera_and_adas: [camera bring-up, sensor driver, deserializer, GMSL2, DMS, FCW, video pipeline, vision SoC, SerDes, concurrent camera streams, low-latency video]
+    hardware_validation: [Qualcomm BSP, Qualcomm 8295P, Qualcomm 8620, TI TDA4, DDR training, UFS, eMMC, ECU debugging, post-silicon validation, storage bring-up, boot debugging]
+    performance: [CPU profiling, CPU starvation, adaptive partitioning, workload budgets, real-time scheduling, QNX APS, boot latency]
+    platform_security: [Secure Boot, QNX security policies, SELinux, Widevine]
+    functional_safety: [ISO 26262, safety-critical software, requirements traceability, static analysis, MISRA C++]
+    build_and_release: [cross-compilation, CMake, Conan 2, Artifactory, Python, Bash, BSP builds, ECU flashing, CI/CD]
+    mode_management: [State Manager, mode management, machine state, function group state, network state, JSON-driven transitions]
+    platform_services: [Platform Health Management, Update and Configuration Management, vehicle software updates, ECU update client, diagnostic logging]
+    build_performance: [build infrastructure, artifact caching, binary reuse, critical path optimization, dependency management]
+  # These appear in the skills list. Verify the depth and context before making claims.
+  additional_skill_terms: [C++20, C++23, C++26, Rust, Bazel, Yocto, Docker, Jenkins, QNX Momentics, Lauterbach, Vector DaVinci, Make, Nexus, SPI NOR, MAX96716, MAX96717, MISRA C++2023, AUTOSAR C++14]
+  match_guidance:
+    independent_search_areas: true
+    general_cpp_across_industries: true
+    require_automotive_domain_for_general_cpp: false
+    systems_roles_without_a_named_language: include
+    broad_titles: check_duties_for_a_credible_technical_connection
+    # A title or a single keyword alone cannot establish a match.
+    match_on: [responsibilities, technical_domain, transferable_work]
+  discovery:
+    primary_sources: [employer_careers, LinkedIn]
+    preferred_evidence: current_official_vacancy
+    verify: [requisition, hiring_entity, employment_type, location, work_arrangement, sponsorship, relocation, clearance]
+    revisit: new_or_materially_changed_postings_since_last_search_per_route
+    preserve_original_posting_date: true
+    focused_followups_if_source_inconclusive: 1
+    duplicates:
+      primary_key: [canonical_employer, requisition_id]
+      other_ids: map_posting_and_linkedin_ids_to_the_employer_requisition_when_known
+      if_id_missing: compare_employer_title_and_location_then_verify
+      compare_across_accounts_and_channels: true
+      title_alone_is_unique: false
+      allow_distinct_roles_at_same_employer: true
+
+I02:
+  # Work locations use ISO 3166-1 alpha-2 codes.
+  onsite_countries: [SA, AE, QA, US, IE, GB]
+  locations_by_role: null
+  local_country: EG
+  remote_work_country: EG
+  # Applies to where the job is performed. Review each permitted location separately.
+  excluded_country_locations: [IR, IL]
+
+I06:
+  must_have:
+    - A credible connection to at least one target role or search area
+    - Direct full-time employment
+  must_avoid:
+    - Part-time, freelance, contractor or business-to-business arrangements
+    - Agency placements, outsourcing and client assignments for local or remote work
+  prefer:
+    - Exact or strong technical matches, followed by medium and weaker matches
+    - Large, established employers with evidence of financial stability
+  prefer_to_avoid: null
+  # A missing skill or number of years on a resume cannot alone rule a role out.
+  technical_fit: rank_only
+  technical_ranking:
+    order: [exact_or_high, medium, low]
+    include_partial_matches_with_relevant_duties: true
+    missing_resume_evidence_alone_cannot_exclude_or_defer: [skills, technologies, testing, qualifications, years]
+    unsupported_claims_allowed: false
+  # A search decision never establishes work rights or a sponsorship offer.
+  sponsorship_if_unstated: keep_eligible_for_search_unconfirmed
+  sponsorship_if_needed_and_explicitly_unavailable: exclude
+  overseas_sponsorship:
+    sponsorship_needed: true
+    employer_offer_and_candidate_eligibility_are_separate: true
+    if_unknown_conditional_or_unconfirmed: provisionally_eligible_unless_an_explicit_condition_fails
+    if_existing_rights_required_and_no_compatible_route: exclude_when_incompatible
+    if_explicit_condition_cannot_be_met: exclude
+    assume_employer_confirmed_sponsorship: false
+    infer_work_authorization_from_screening: false
+    # These are screening labels for missing information, never answers to employer questions.
+    when_unstated:
+      sponsorship_status: unstated
+      sponsorship_eligibility: assumed_eligible_unconfirmed
+
+  # Hard limits take precedence over employer rankings and technical fit.
+  ethics:
+    military_weapons:
+      scope: role_and_assigned_project
+      exclude: Direct work designing, developing or producing military weapons, including software for that purpose.
+      employer_affiliation_alone_is_sufficient: false
+      if_evidence_suggests_involvement_but_scope_is_unclear: hold_this_role_for_review
+
+    # Check the actual application. These rules apply to the form, not to people.
+    application_form:
+      inspect_actual_form_before_submission: true
+      gender_question:
+        maximum_identity_choices: 2
+        count_nondisclosure_as_identity: false
+        if_over_limit: skip_this_application_even_if_optional
+        # Select the saved answer first. "Prefer not to say" is a valid answer.
+        allow_nondisclosure_as_answer: true
+        confirmed_answer: null
+        if_optional: select_confirmed_answer
+        if_required: select_confirmed_answer
+        allow_nondisclosure_fallback: true
+        if_answer_unconfirmed: ask_applicant_before_submission
+        if_confirmed_answer_absent_from_choices: select_nondisclosure_if_offered
+        if_neither_answer_available: hold_for_review
+        if_ambiguous_match: hold_for_review
+        if_choices_unclear: hold_for_review
+      personal_endorsements:
+        topics: [sex, religion]
+        if_optional: leave_unchecked
+        if_required: do_not_submit
+      declarations:
+        invent_personal_facts: false
+        infer_demographic_answers: false
+        if_required_fact_unverified: hold_for_confirmation
+      arbitration_or_restrictive_terms:
+        require_matching_explicit_personal_decision: true
+        if_missing: hold_this_application
+
+I07:
+  seniority: null
+  responsibility_level: null
+
+  # Matching evidence from the uploaded résumé. No minimum or maximum role level is implied.
+  resume_context:
+    as_of: "2026-12"
+    current_title: Software Engineer II
+    experience_as_stated: "4+ years"
+    degree: "Bachelor of Engineering in Electrical, Electronics & Communications"
+    demonstrated_work:
+      virtualization: Configured QNX Neutrino 7.1 with isolated Android and RHIVOS guests and ported VirtIO across Qualcomm BSPs.
+      power: Developed QNX power management in C and C++17 and coordinated host and guest suspend and resume.
+      performance: Reduced CPU utilization from 100% to 71% on an eight-core QNX platform under full CAN load.
+      boot: Reduced platform boot time by 40% through Qualcomm SoftSKU tuning.
+      middleware: Built common Linux and QNX APIs on TI TDA4 and contributed to Adaptive AUTOSAR R25-11 State Management.
+      camera: Ported bare-metal sensor and deserializer drivers to QNX in under four weeks and demonstrated 1080p at 60 fps.
+      release: Automated BSP builds and ECU flashing, reducing deployment from four hours to 30 minutes.
+      mentoring: Mentored four junior engineers on QNX, Linux internals and BSP architecture.
+      networking: Integrated SPI, brought up DLT and vsomeip, and synchronized platform clocks with PTP.
+      platform_security: Enabled Qualcomm Secure Boot, QNX security policies, SELinux for Android guests and Widevine playback.
+      functional_safety: Integrated supplier designs for ISO 26262 and traced system requirements to code against OEM targets.
+      open_source: Built a shared C++ core and a POSIX layer for Android, Linux, real-time Linux and QNX.
+      emulation: Booted QNX 8.0 on Arm64 with VirtIO storage in QEMU.
+      microcontrollers: Wrote UART, SPI and I2C drivers in embedded C for Arm Cortex-M and developed RTOS software during an internship.
+      mode_management: Designed an Adaptive AUTOSAR State Manager and implemented machine, function group and network state arbitration on Linux and QNX.
+      platform_services: Worked on diagnostics and the PHM client and contributed to UCM and the vehicle and application update client.
+      hardware_validation: Diagnosed DDR training, UFS storage, QNX boot and Ethernet I/O faults during Vision SoC integration.
+      video_pipeline: Integrated concurrent driver monitoring and forward collision warning video streams through a deserializer.
+      build_performance: Optimized a QNX release pipeline using Python, CMake, Conan 2 and Artifactory with binary reuse and critical path scheduling.
+    evidence_limits:
+      - The QEMU UFS Hibern8 extension is planned work.
+      - Mentoring does not establish people management responsibility.
+      - Functional safety experience does not establish a professional certification.
+      - Count overlapping work periods only once. Recheck experience before quoting a current total.
+      - Cortex-M work does not establish commercial experience with a specific MCU family.
+      - Hardware validation supports related searches without implying chip design experience.
+
+I08:
+  # Scores influence ranking. Smaller and unlisted employers remain eligible
+  # wherever the location and direct employment rules in I09 allow them.
+  # These are personal preferences. Assess company strength separately.
+  priority_scores:
+    Google: 100
+    Amazon: 90
+    NVIDIA: 100
+    Qualcomm: 100
+    AMD: 100
+    Apple: 100
+    Microsoft: 100
+    OpenAI: 100
+    Anthropic: 100
+    Arm: 100
+    Meta: 90
+    Humanoid: 90
+    Applied Intuition: 90
+    Siemens: 90
+    Synopsys Egypt: 90
+    Intel: 90
+    Broadcom: 90
+    Texas Instruments: 90
+    NXP Semiconductors: 90
+    Marvell Technology: 90
+    Samsung Electronics: 90
+    Micron Technology: 90
+    Cisco: 90
+    IBM: 90
+    Red Hat: 90
+    Oracle: 90
+    QNX: 90
+    Wind River: 90
+    Waymo: 90
+    Tesla: 90
+  # Match a verified employer name or alias once per role, never a keyword in the job description.
+  priority_aliases:
+    Google: [Alphabet, Google LLC]
+    NVIDIA: [Nvidia]
+    AMD: [Advanced Micro Devices, Advanced Micro Devices Inc]
+    Qualcomm: [Qualcomm Inc]
+    Microsoft: [Microsoft Corporation]
+    Anthropic: [Anthropic PBC]
+    Arm: [Arm Limited, Arm Holdings plc]
+    Intel: [Intel Corporation]
+    Broadcom: [Broadcom Inc]
+    Texas Instruments: [Texas Instruments Incorporated]
+    NXP Semiconductors: [NXP]
+    Marvell Technology: [Marvell]
+    Micron Technology: [Micron]
+    Cisco: [Cisco Systems]
+    IBM: [International Business Machines]
+    QNX: [BlackBerry QNX, QNX Software Systems]
+    Wind River: [Wind River Systems]
+  automotive_rotation:
+    - JLR
+    - Ford
+    - GM
+    - Toyota
+    - Stellantis
+    - BMW
+    - Mercedes-Benz
+    - Hyundai/Kia
+    - Tesla
+    - Rivian
+    - Lucid
+    - Ceer
+    - Bosch
+    - DENSO
+    - ZF
+    - Valeo
+    - Magna
+    - AUMOVIO
+  automotive_coverage:
+    include: [automakers, tier_1_suppliers, verified_hiring_subsidiaries, joint_ventures]
+    # Additional leads from the Automotive tracker. No extra priority score is implied.
+    additional_search_names:
+      - Rivian and Volkswagen Group Technologies
+      - American Honda Motor Company
+      - Woven by Toyota
+      - McLaren Automotive
+      - Mercedes-Benz Research & Development North America
+      - Sonatus
+      - Wind River
+      - BlackBerry QNX
+      - HARMAN Automotive
+      - WeRide
+      - Qatar Mobility Innovations Center
+    verify_actual_hiring_entity: true
+  # These names identify candidates for verification. Check the hiring entity.
+  local_employer_allowlist:
+    - Siemens
+    - Siemens Egypt
+    - Siemens EDA
+    - Siemens Digital Industries Software
+    - Synopsys
+    - Synopsys Egypt
+  ranking_weights:
+    explicit: 0.20
+    employer: 0.30
+    technical: 0.25
+    freshness: 0.10
+    rotation: 0.15
+  company_strength_weights:
+    financial_stability: 0.20
+    revenue_trend: 0.10
+    profitability: 0.10
+    workforce_stability: 0.10
+    market_cap_band: 0.20
+    company_size: 0.10
+    industry_position: 0.20
+  unknown_employer_strength_score: 50
+  aging_points_per_day: 0.25
+  queue_aging:
+    start: first_eligible_queue_entry
+    preserve_original_entry_on_refresh: true
+    cap_bonus: false
+  employer_assessment:
+    apply_only_after_eligibility_checks: true
+    unknown_or_stale_evidence: keep_neutral_and_continue
+    smaller_and_private_companies_remain_eligible: true
+    reuse_verified_assessment_days: 90
+    refresh_on_material_change: true
+    research_only_if_ranking_may_change: true
+    max_targeted_searches_per_employer: 2
+    max_employers_for_targeted_research_per_ranking_pass: 2
+    evidence_order: [fresh_assessment, verified_employer_records, targeted_research]
+    deduplicate_by: verified_employer_identity
+    deeper_research_only_for: [material_conflict, consequential_uncertainty]
+    revenue_trend_minimum_periods: 2
+    insufficient_alone_for_revenue_trend: [funding, backlog, orders, single_period_revenue]
+    stability_minimum_independent_indicators: 2
+    stability_minimum_periods: 2
+    stability_minimum_references: 2
+    market_cap_alone_proves_stability: false
+    market_cap_bands_usd:
+      mega_min: 500000000000
+      large_min: 100000000000
+      mid_min: 10000000000
+      small_min: 2000000000
+      micro_below_small_min: true
+
+I09:
+  # Apply each route only when its corresponding I02 location is known.
+  onsite_abroad: only_in_onsite_countries
+  hybrid_abroad: require_onsite_country_and_explicit_full_time_office_option
+  international_remote: require_evidence_of_direct_employment_in_remote_work_country
+  local: require_verified_direct_hiring_by_listed_employer_or_verified_subsidiary
+  maximum_commute_minutes: null
+  local_employer_allowlist_scope: local_or_home_country_only_postings
+  home_country_only_remote_listing: use_local_employer_rules
+  local_hiring_evidence: direct_employer_or_verified_hiring_subsidiary
+  vendor_or_client_name_is_sufficient: false
+  international_remote_evidence:
+    requires_fully_remote_employee_role: true
+    prefer_explicit_permission_to_work_from_remote_work_country: true
+    apply_local_employer_allowlist: false
+    qualifying_scope: [explicit_work_country, territory_covering_work_country, worldwide_without_conflicting_restrictions]
+    check_restrictions: [hiring_country, payroll, residency]
+    insufficient_alone: [remote_label, time_zone_overlap, client_name]
+    if_country_or_payroll_terms_conflict: exclude
+    if_eligibility_unclear: keep_open_for_verification
+    record_separately: [employer_hiring_scope, actual_work_country]
+
+I10:
+  employment_type: full_time_employee
+  contract_duration: null
+  working_hours: null
+  shifts: null
+  on_call: null
+  assume_new_on_call_commitments: false
+  # Reconfirm before stating availability. This is not a fixed start date.
+  notice_weeks: 4
+  notice_last_confirmed: "2026-12"
+  notice_range_selection: use_a_range_covering_the_confirmed_notice
+  start_date: null
+
+I11:
+  maximum_travel_percent: 20
+  travel_above_limit: exclude
+  if_travel_requirement_unclear: verify_before_committing
+  relocation_date: null
+  relocation_assistance_required: null
+
+I12:
+  by_market: null
+  minimum: null
+  target: null
+  currency: null
+  pay_period: null
+  compensation_basis: null
+  allow_disclosure: false
+  reuse_role_estimates_as_general_minimum: false
+  prior_estimate_scope: [employer, requisition_id]
+  never_infer_from_estimates: [current_pay, past_pay, bonus, minimum_acceptable_pay, willingness_to_accept]
+
+I13:
+  search_languages: null
+  accept_translated_listings: null
+  correspondence_language: null
+
+I14:
+  recurring_search: false
+  time_zone: Africa/Cairo
+  frequency: null
+  start_date: null
+  end_date: null
+  quiet_hours: null
